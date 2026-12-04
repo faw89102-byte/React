@@ -1,11 +1,7 @@
 function Header() {
   return (
     <>
-      <header>
-        <h1>
-          Daftar<span>To-do-List</span>
-        </h1>
-      </header>
+      <h1>Tes Kartu Profil</h1>
     </>
   );
 }
