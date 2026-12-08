@@ -1,65 +1,129 @@
 import { useState } from "react";
 
-function App() {
-  const [koleksi, setkoleksi] = useState([
+export default function App() {
+  // 1. State untuk menampung input form (Key-Value)
+  const initialForm = {
+    namaMobil: "",
+    merk: "Hot Wheels",
+    skala: "1:64",
+    harga: "",
+  };
+  const [formData, setFormData] = useState(initialForm);
+
+  // 2. State untuk daftar koleksi (Array of Objects)
+  const [koleksi, setKoleksi] = useState([
     {
       id: 1,
-      mobil: "Nissan Skyline GT-R R33",
-    },
-    {
-      id: 2,
-      mobil: "Porsche 911 GT3 R",
+      namaMobil: "Nissan Skyline GT-R BCNR33",
+      merk: "Hot Wheels",
+      skala: "1:64",
+      harga: 45000,
     },
   ]);
-  const [data, setkirim] = useState("");
 
-  const HandleTambah = (e) => {
-    e.preventDefault();
-    if (data.trim() === "") return;
-
-    const newdata = {
-      id: Date.now(),
-      mobil: data,
-    };
-
-    setkoleksi([...koleksi, newdata]);
-    setkirim("");
+  // TODO 1: Buat fungsi handleChange dinamis menggunakan [e.target.name]
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
   };
 
-  const Handlefungsihapus = (idTarget) => {
-    const hapus = koleksi.filter((item) => item.id !== idTarget);
-    setkoleksi(hapus);
+  // TODO 2: Buat fungsi handleSubmit untuk menyimpan formData ke state koleksi
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // 1. Cek jika formData.namaMobil.trim() kosong, hentikan fungsi (return)
+    // 2. Buat objek itemBaru dengan id unik (Date.now()) dan konversi harga ke Number(formData.harga)
+    // 3. Masukkan itemBaru ke state koleksi menggunakan spread operator
+    // 4. Reset formData kembali ke initialForm
+    if (formData.namaMobil.trim() === "") return;
+
+    const koleksiBaru = {
+      id: Date.now(),
+      namaMobil: formData.namaMobil,
+      merk: formData.merk,
+      skala: formData.skala,
+      harga: Number(formData.harga),
+    };
+
+    setKoleksi([...koleksi, koleksiBaru]);
+    setFormData(initialForm);
+  };
+
+  // TODO 3: Buat fungsi handleHapus berdasarkan idTarget menggunakan .filter()
+  const handleHapus = (idTarget) => {
+    const hapus = koleksi.filter((prevHapus) => prevHapus.id !== idTarget);
+    setKoleksi(hapus);
   };
 
   return (
-    <>
+    <div
+      style={{
+        maxWidth: "600px",
+        margin: "20px auto",
+        fontFamily: "sans-serif",
+      }}
+    >
+      <h1>Katalog Diecast Saya</h1>
+
+      {/* FORM INPUT */}
+      <form
+        onSubmit={handleSubmit}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "10px",
+          marginBottom: "30px",
+        }}
+      >
+        <input
+          type="text"
+          name="namaMobil"
+          placeholder="Nama Mobil (contoh: Porsche 911 GT3 RS)"
+          value={formData.namaMobil}
+          onChange={handleChange}
+        />
+
+        <select name="merk" value={formData.merk} onChange={handleChange}>
+          <option value="Hot Wheels">Hot Wheels</option>
+          <option value="Mini GT">Mini GT</option>
+          <option value="Almost Real">Almost Real</option>
+        </select>
+
+        <input
+          type="text"
+          name="skala"
+          placeholder="Skala"
+          value={formData.skala}
+          onChange={handleChange}
+        />
+
+        <input
+          type="number"
+          name="harga"
+          placeholder="Harga (Rp)"
+          value={formData.harga}
+          onChange={handleChange}
+        />
+
+        <button type="submit">Tambah Koleksi</button>
+      </form>
+
+      {/* DAFTAR KOLEKSI */}
       <div>
-        <ul>
-          {koleksi.map((item) => (
-            <li key={item.id}>
-              {" "}
-              {item.mobil}
-              <button type="button" onClick={() => Handlefungsihapus(item.id)}>
-                Hapus
-              </button>
-            </li>
-          ))}
-        </ul>
+        <h2>Daftar Koleksi ({koleksi.length})</h2>
 
-        <form onSubmit={HandleTambah}>
-          <input
-            onChange={(e) => setkirim(e.target.value)}
-            type="text"
-            placeholder="Masukkan daftar diecast terbaru"
-            required
-            value={data}
-          />
-
-          <button type="submit">Kirim</button>
-        </form>
+        {/* TODO 4: Render array 'koleksi' menggunakan .map() */}
+        {/* Tampilkan namaMobil, merk, skala, harga, dan tombol Hapus (type="button") */}
+        {koleksi.map((item) => (
+          <li key={item.id}>
+            {item.namaMobil} - {item.merk} ({item.skala}) - Rp{item.harga}
+            <button type="button" onClick={() => handleHapus(item.id)}>
+              Hapus
+            </button>
+          </li>
+        ))}
       </div>
-    </>
+    </div>
   );
 }
-
-export default App;

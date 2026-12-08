@@ -1,0 +1,28 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #e2e8f0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.Kartu {
+  background-color: #ffffff;
+  padding: 24px;
+  width: 320px;
+  border: 2px solid grey;
+  margin: 40px auto;
+}
+
+.deskripsi {
+  margin-bottom: 16px;
+  color: #475569;
+}
+
+button {
+  border: none;
+  background-color: #2563eb;
+  padding: 10px 16px;
+  color: #ffffff;
+}

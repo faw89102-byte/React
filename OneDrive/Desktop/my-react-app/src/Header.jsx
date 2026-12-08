@@ -1,7 +1,11 @@
+import "./Header.css";
 function Header() {
   return (
     <>
-      <h1>Tes Kartu Profil</h1>
+      <div className="DIV">
+        {" "}
+        <h1>-----------------------HEADER-----------------------</h1>
+      </div>
     </>
   );
 }
